@@ -8,50 +8,48 @@
     return hasTouch || isEmbed || isNarrow;
   }
 
+  var vp = document.querySelector('meta[name="viewport"]');
+  if (vp) {
+    vp.setAttribute("content", "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover");
+  }
+
   var styleEl = document.createElement("style");
   var cssRules = [
-    "html, body, .app, canvas, button, .chip, .btn {",
+    "html, body, #app, canvas, button, .chips button, .mini, .big {",
     "  touch-action: manipulation;",
     "  -webkit-touch-callout: none;",
     "  -webkit-user-select: none;",
     "  user-select: none;",
     "}",
-    "#rgcv, #rg, #pzcv {",
+    "#rg, #rgwrap, #rgcv, #pzwrap {",
     "  touch-action: none;",
     "}",
     "@media (pointer: coarse), (max-width: 820px) {",
-    "  .app { padding-bottom: max(12px, env(safe-area-inset-bottom)); }",
     "  .chips { gap: 8px; padding: 6px 2px 10px; }",
-    "  .chip { padding: 11px 16px; font-size: 13.5px; min-height: 42px; }",
-    "  .row input { font-size: 16px; padding: 12px 14px; min-height: 44px; -webkit-user-select: text; user-select: text; }",
-    "  .btn { padding: 11px 16px; font-size: 13.5px; min-height: 44px; }",
-    "  .btn.icon { width: 42px; height: 42px; font-size: 16px; }",
+    "  .chips button { padding: 10px 15px; font-size: 13.5px; min-height: 42px; }",
+    "  #inp { font-size: 16px; min-height: 44px; -webkit-user-select: text; user-select: text; }",
+    "  #send { min-height: 44px; padding: 0 20px; }",
     "}"
   ];
   styleEl.textContent = cssRules.join("\n");
   document.head.appendChild(styleEl);
 
-  var rgOverlay = document.getElementById("rg");
-  if (rgOverlay) {
-    rgOverlay.addEventListener("touchend", function(e){
-      if (e.target && e.target.id === "rgcv") {
-        e.preventDefault();
-      }
-    }, { passive: false });
+  var rgWrap = document.getElementById("rgwrap");
+  if (rgWrap) {
+    ["touchstart", "touchmove", "touchend"].forEach(function(evName){
+      rgWrap.addEventListener(evName, function(e){
+        if (window.RG && window.RG.run) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+    });
   }
 
-  var lastTouchEnd = 0;
-  document.addEventListener("touchend", function(e){
-    var now = Date.now();
-    if (now - lastTouchEnd <= 350) {
-      if (e.target && e.target.tagName !== "INPUT") {
-        e.preventDefault();
-      }
-    }
-    lastTouchEnd = now;
+  document.addEventListener("gesturestart", function(e){
+    e.preventDefault();
   }, { passive: false });
 
-  document.addEventListener("gesturestart", function(e){
+  document.addEventListener("gesturechange", function(e){
     e.preventDefault();
   }, { passive: false });
 
@@ -60,7 +58,7 @@
     window.vcApply = function(){
       if (isMobileOrEmbed()) {
         document.body.classList.remove("pcframe");
-        var appEl = document.querySelector(".app");
+        var appEl = document.getElementById("app");
         if (appEl) {
           appEl.style.width = "100%";
           appEl.style.maxWidth = "100%";

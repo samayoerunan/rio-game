@@ -16,7 +16,7 @@
     "  -webkit-user-select: none;",
     "  user-select: none;",
     "}",
-    "#rgcv {",
+    "#rgcv, #rg, #pzcv {",
     "  touch-action: none;",
     "}",
     "@media (pointer: coarse), (max-width: 820px) {",
@@ -31,11 +31,27 @@
   styleEl.textContent = cssRules.join("\n");
   document.head.appendChild(styleEl);
 
-  document.addEventListener("gesturestart", function(e){
-    e.preventDefault();
+  var rgOverlay = document.getElementById("rg");
+  if (rgOverlay) {
+    rgOverlay.addEventListener("touchend", function(e){
+      if (e.target && e.target.id === "rgcv") {
+        e.preventDefault();
+      }
+    }, { passive: false });
+  }
+
+  var lastTouchEnd = 0;
+  document.addEventListener("touchend", function(e){
+    var now = Date.now();
+    if (now - lastTouchEnd <= 350) {
+      if (e.target && e.target.tagName !== "INPUT") {
+        e.preventDefault();
+      }
+    }
+    lastTouchEnd = now;
   }, { passive: false });
 
-  document.addEventListener("dblclick", function(e){
+  document.addEventListener("gesturestart", function(e){
     e.preventDefault();
   }, { passive: false });
 

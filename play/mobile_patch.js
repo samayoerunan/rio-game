@@ -8,21 +8,21 @@
     return hasTouch || isEmbed || isNarrow;
   }
 
-  var vp = document.querySelector('meta[name="viewport"]');
-  if (vp) {
-    vp.setAttribute("content", "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover");
-  }
-
   var styleEl = document.createElement("style");
   var cssRules = [
-    "html, body, #app, canvas, button, .chips button, .mini, .big {",
-    "  touch-action: manipulation;",
-    "  -webkit-touch-callout: none;",
+    "html, body {",
+    "  position: fixed;",
+    "  inset: 0;",
+    "  width: 100%;",
+    "  height: 100%;",
+    "  overflow: hidden;",
+    "  touch-action: none;",
     "  -webkit-user-select: none;",
     "  user-select: none;",
     "}",
-    "#rg, #rgwrap, #rgcv, #pzwrap {",
-    "  touch-action: none;",
+    "#app {",
+    "  height: 100%;",
+    "  max-height: 100%;",
     "}",
     "@media (pointer: coarse), (max-width: 820px) {",
     "  .chips { gap: 8px; padding: 6px 2px 10px; }",
@@ -34,24 +34,18 @@
   styleEl.textContent = cssRules.join("\n");
   document.head.appendChild(styleEl);
 
-  var rgWrap = document.getElementById("rgwrap");
-  if (rgWrap) {
-    ["touchstart", "touchmove", "touchend"].forEach(function(evName){
-      rgWrap.addEventListener(evName, function(e){
-        if (window.RG && window.RG.run) {
-          e.preventDefault();
-        }
-      }, { passive: false });
-    });
+  var origRgFit = window.rgFit;
+  if (typeof origRgFit === "function") {
+    window.rgFit = function(){
+      if (window.RG && window.RG.run) {
+        return;
+      }
+      origRgFit.apply(this, arguments);
+      if (isMobileOrEmbed() && window.RG && window.RG.H) {
+        window.RG.LY = window.RG.H - 135;
+      }
+    };
   }
-
-  document.addEventListener("gesturestart", function(e){
-    e.preventDefault();
-  }, { passive: false });
-
-  document.addEventListener("gesturechange", function(e){
-    e.preventDefault();
-  }, { passive: false });
 
   var origVcApply = window.vcApply;
   if (typeof origVcApply === "function") {
@@ -62,8 +56,8 @@
         if (appEl) {
           appEl.style.width = "100%";
           appEl.style.maxWidth = "100%";
-          appEl.style.height = "100dvh";
-          appEl.style.maxHeight = "100dvh";
+          appEl.style.height = "100%";
+          appEl.style.maxHeight = "100%";
           appEl.style.borderRadius = "0";
           appEl.style.border = "none";
           appEl.style.boxShadow = "none";
@@ -75,6 +69,7 @@
   }
 
   window.addEventListener("resize", function(){
+    if (window.RG && window.RG.run) return;
     if (typeof window.vcApply === "function") window.vcApply();
   });
   window.vcApply();

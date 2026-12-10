@@ -10,17 +10,34 @@
 
   var styleEl = document.createElement("style");
   var cssRules = [
+    "html, body, .app, canvas, button, .chip, .btn {",
+    "  touch-action: manipulation;",
+    "  -webkit-touch-callout: none;",
+    "  -webkit-user-select: none;",
+    "  user-select: none;",
+    "}",
+    "#rgcv {",
+    "  touch-action: none;",
+    "}",
     "@media (pointer: coarse), (max-width: 820px) {",
     "  .app { padding-bottom: max(12px, env(safe-area-inset-bottom)); }",
     "  .chips { gap: 8px; padding: 6px 2px 10px; }",
     "  .chip { padding: 11px 16px; font-size: 13.5px; min-height: 42px; }",
-    "  .row input { font-size: 16px; padding: 12px 14px; min-height: 44px; }",
+    "  .row input { font-size: 16px; padding: 12px 14px; min-height: 44px; -webkit-user-select: text; user-select: text; }",
     "  .btn { padding: 11px 16px; font-size: 13.5px; min-height: 44px; }",
     "  .btn.icon { width: 42px; height: 42px; font-size: 16px; }",
     "}"
   ];
   styleEl.textContent = cssRules.join("\n");
   document.head.appendChild(styleEl);
+
+  document.addEventListener("gesturestart", function(e){
+    e.preventDefault();
+  }, { passive: false });
+
+  document.addEventListener("dblclick", function(e){
+    e.preventDefault();
+  }, { passive: false });
 
   var origVcApply = window.vcApply;
   if (typeof origVcApply === "function") {

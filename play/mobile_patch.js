@@ -1,11 +1,14 @@
 (function(){
   "use strict";
 
+  function isMobileDevice(){
+    return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  }
+
   function isMobileOrEmbed(){
-    var hasTouch = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
     var isEmbed = (window.self !== window.top);
     var isNarrow = (window.innerWidth < 820);
-    return hasTouch || isEmbed || isNarrow;
+    return isMobileDevice() || isEmbed || isNarrow;
   }
 
   var styleEl = document.createElement("style");
@@ -24,30 +27,47 @@
     "  height: 100%;",
     "  max-height: 100%;",
     "}",
-    "@media (pointer: coarse), (max-width: 820px) {",
+    "@media (max-width: 820px) {",
     "  .chips { gap: 8px; padding: 6px 2px 10px; }",
     "  .chips button { padding: 10px 15px; font-size: 13.5px; min-height: 42px; }",
     "  #inp { font-size: 16px; min-height: 44px; -webkit-user-select: text; user-select: text; }",
     "  #send { min-height: 44px; padding: 0 20px; }",
     "}",
-    "@media (pointer: fine) and (max-width: 530px), (pointer: fine) and (max-height: 480px) {",
-    "  .chips, .row, #inp, #send, #logbtn, #setbtn {",
-    "    display: none !important;",
-    "  }",
-    "  #app {",
-    "    padding-bottom: 12px;",
-    "  }",
+    "body.acc-mode .chips,",
+    "body.acc-mode .inprow,",
+    "body.acc-mode #inp,",
+    "body.acc-mode #send,",
+    "body.acc-mode #logbtn,",
+    "body.acc-mode #setbtn {",
+    "  display: none !important;",
+    "}",
+    "body.acc-mode #app {",
+    "  padding-bottom: 12px !important;",
+    "}",
+    "body.acc-mode .stage {",
+    "  flex: 1 1 auto !important;",
+    "  min-height: 0 !important;",
     "}"
   ];
   styleEl.textContent = cssRules.join("\n");
   document.head.appendChild(styleEl);
 
+  function updateAccMode(){
+    if (isMobileDevice()) {
+      document.body.classList.remove("acc-mode");
+      return;
+    }
+    if (window.innerWidth <= 540 || window.innerHeight <= 480) {
+      document.body.classList.add("acc-mode");
+    } else {
+      document.body.classList.remove("acc-mode");
+    }
+  }
+
   var origRgFit = window.rgFit;
   if (typeof origRgFit === "function") {
     window.rgFit = function(){
-      if (window.RG && window.RG.run) {
-        return;
-      }
+      if (window.RG && window.RG.run) return;
       origRgFit.apply(this, arguments);
       if (isMobileOrEmbed() && window.RG && window.RG.H) {
         window.RG.LY = window.RG.H - 135;
@@ -58,6 +78,7 @@
   var origVcApply = window.vcApply;
   if (typeof origVcApply === "function") {
     window.vcApply = function(){
+      updateAccMode();
       if (isMobileOrEmbed()) {
         document.body.classList.remove("pcframe");
         var appEl = document.getElementById("app");

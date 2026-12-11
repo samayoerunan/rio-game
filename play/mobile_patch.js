@@ -30,7 +30,7 @@
     "  #inp { font-size: 16px; min-height: 44px; -webkit-user-select: text; user-select: text; }",
     "  #send { min-height: 44px; padding: 0 20px; }",
     "}",
-    "@media (pointer: fine) and (max-width: 440px), (pointer: fine) and (max-height: 460px) {",
+    "@media (pointer: fine) and (max-width: 530px), (pointer: fine) and (max-height: 480px) {",
     "  .chips, .row, #inp, #send, #logbtn, #setbtn {",
     "    display: none !important;",
     "  }",

@@ -37,16 +37,24 @@
     "body.acc-mode .inprow,",
     "body.acc-mode #inp,",
     "body.acc-mode #send,",
-    "body.acc-mode #logbtn,",
-    "body.acc-mode #setbtn {",
+    "body.acc-mode .hud button {",
     "  display: none !important;",
     "}",
     "body.acc-mode #app {",
-    "  padding-bottom: 12px !important;",
+    "  padding-bottom: 10px !important;",
     "}",
     "body.acc-mode .stage {",
     "  flex: 1 1 auto !important;",
     "  min-height: 0 !important;",
+    "}",
+    "body.acc-short .msgbox {",
+    "  position: absolute !important;",
+    "  left: 10px !important;",
+    "  right: 10px !important;",
+    "  bottom: 10px !important;",
+    "  background: rgba(255, 255, 255, 0.88) !important;",
+    "  backdrop-filter: blur(4px);",
+    "  z-index: 20;",
     "}"
   ];
   styleEl.textContent = cssRules.join("\n");
@@ -54,13 +62,18 @@
 
   function updateAccMode(){
     if (isMobileDevice()) {
-      document.body.classList.remove("acc-mode");
+      document.body.classList.remove("acc-mode", "acc-short");
       return;
     }
-    if (window.innerWidth <= 540 || window.innerHeight <= 480) {
+    if (window.innerWidth <= 540 || window.innerHeight <= 460) {
       document.body.classList.add("acc-mode");
     } else {
       document.body.classList.remove("acc-mode");
+    }
+    if (window.innerHeight <= 460) {
+      document.body.classList.add("acc-short");
+    } else {
+      document.body.classList.remove("acc-short");
     }
   }
 

@@ -29,6 +29,14 @@
     "  .chips button { padding: 10px 15px; font-size: 13.5px; min-height: 42px; }",
     "  #inp { font-size: 16px; min-height: 44px; -webkit-user-select: text; user-select: text; }",
     "  #send { min-height: 44px; padding: 0 20px; }",
+    "}",
+    "@media (pointer: fine) and (max-width: 360px) {",
+    "  .chips, #inp, #send, #logbtn, #setbtn {",
+    "    display: none !important;",
+    "  }",
+    "  #app {",
+    "    padding-bottom: 10px;",
+    "  }",
     "}"
   ];
   styleEl.textContent = cssRules.join("\n");

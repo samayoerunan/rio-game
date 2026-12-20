@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { width: 260px; font-family: sans-serif; padding: 12px; font-size: 13px; }
+    button { cursor: pointer; padding: 6px 10px; margin-top: 6px; width: 100%; }
+    input { width: 100%; box-sizing: border-box; padding: 5px; margin-top: 8px; }
+    ul { list-style: none; padding: 0; margin-top: 10px; max-height: 150px; overflow-y: auto; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px solid #eee; }
+    .del { width: auto; margin: 0; padding: 2px 6px; background: #ffecec; border: 1px solid #f5c2c2; color: #c00; }
+  </style>
+</head>
+<body>
+  <strong>My Clean Reader</strong>
+  <button id="addCurrent">今開いているサイトを追加</button>
+  <input type="text" id="domainInput" placeholder="例: example.com">
+  <button id="addManual">入力したドメインを追加</button>
+  <ul id="list"></ul>
+  <script src="popup.js"></script>
+</body>
+</html>
